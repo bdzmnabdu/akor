@@ -13,7 +13,7 @@ const routes = [
   { path: '/dashboard', component: Dashboard, meta: { requiresAuth: true } },
   { path: '/accounting', component: Accounting, meta: { requiresAuth: true } },
   { path: '/membership', component: Membership, meta: { requiresAuth: true } },
-  { path: '/', redirect: '/login' },
+  //{ path: '/', redirect: '/login' },
   { path: '/membership', component: Membership, meta: { requiresAuth: true } },
   { path: '/membership/pinjaman', component: Pinjaman, meta: { requiresAuth: true } },
 ]
@@ -24,15 +24,14 @@ const router = createRouter({
 })
 
 // Navigation Guard
-router.beforeEach((to, from, next) => {
-  const isAuthenticated = !!localStorage.getItem('srt')
-  if (to.meta.requiresAuth && !isAuthenticated) {
-    next('/login')
-  } else if (to.path === '/login' && isAuthenticated) {
-    next('/dashboard')
-  } else {
-    next()
-  }
-})
-
+// router.beforeEach((to, from, next) => {
+//   const isAuthenticated = !!localStorage.getItem('srt')
+//   if (to.meta.requiresAuth && !isAuthenticated) {
+//     next('/login')
+//   } else if (to.path === '/login' && isAuthenticated) {
+//     next('/dashboard')
+//   } else {
+//     next()
+//   }
+// })
 export default router

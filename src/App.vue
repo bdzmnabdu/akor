@@ -16,7 +16,7 @@
         >
           <!-- Search Bar di kiri -->
           <div
-            class="flex items-center w-full max-w-xl border border-gray-300 rounded-md p-2"
+            class="flex items-center w-full max-w-xl border border-gray-300 rounded-md p-1/2"
             style="background-color: #F3F3F3;"
           >
             <input
