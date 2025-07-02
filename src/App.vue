@@ -17,7 +17,7 @@
           <!-- Search Bar di kiri -->
           <div
             class="flex items-center w-full max-w-xl border border-gray-300 rounded-md p-1/2"
-            style="background-color: #F3F3F3;"
+            style="background-color: #f3f3f3"
           >
             <input
               type="text"
@@ -32,21 +32,18 @@
           <div class="flex items-center space-x-4">
             <button
               class="rounded-full p-2 text-gray-600 flex items-center justify-center"
-              style="background-color: #F3F3F3;"
+              style="background-color: #f3f3f3"
             >
               <span class="material-icons">notifications</span>
             </button>
             <button
               class="rounded-full p-2 text-gray-600 flex items-center justify-center"
-              style="background-color: #F3F3F3;"
+              style="background-color: #f3f3f3"
             >
               <span class="material-icons">settings</span>
             </button>
             <!-- Profil dengan background menyatu -->
-            <div
-              class="flex items-center py-1 rounded-md"
-              style="background-color: #F3F3F3;"
-            >
+            <div class="flex items-center py-1 rounded-md" style="background-color: #f3f3f3">
               <img
                 src="https://randomuser.me/api/portraits/men/1.jpg"
                 alt="Profile"
@@ -71,8 +68,8 @@
 
 <script setup>
 // Impor komponen Sidebar dan Header
-import Sidebar from './components/Sidebar.vue';
-import Header from './components/Header.vue';
+import Sidebar from './components/Sidebar.vue'
+import Header from './components/Header.vue'
 </script>
 
 <style scoped>

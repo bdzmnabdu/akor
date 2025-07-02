@@ -165,8 +165,8 @@ async function handleLogin() {
     }
     const { srt } = await loginToGCG({ csn: csn.value, usn: usn.value, pwd: pwd.value })
     const userInfo = await fetchUserInfo(srt)
-    // localStorage.setItem('user', JSON.stringify(userInfo))
-    // localStorage.setItem('srt', srt)
+    localStorage.setItem('user', JSON.stringify(userInfo))
+    localStorage.setItem('srt', srt)
     router.push('/dashboard')
   } catch (err) {
     error.value = err?.message || 'Login gagal. Cek ulang kredensial kamu.'
