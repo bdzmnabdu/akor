@@ -59,17 +59,6 @@
               </div>
             </div>
 
-            <!-- Workspace -->
-            <!-- <div class="flex flex-col gap-y-3">
-              <label class="text-white text-2xl font-medium">Workspace</label>
-              <input
-                v-model="csn"
-                type="text"
-                placeholder="Masukkan workspace anda"
-                class="w-full px-5 py-3.5 rounded-lg bg-white/20 text-white placeholder-white/80 focus:outline-none focus:ring-2 focus:ring-[#0158F8]"
-              />
-            </div> -->
-
             <!-- Remember -->
             <div class="flex items-center justify-between text-sm text-white mt-1">
               <label class="flex items-center gap-2">
@@ -163,10 +152,11 @@ async function handleLogin() {
       loading.value = false
       return
     }
-    const { srt } = await loginToGCG({ csn: csn.value, usn: usn.value, pwd: pwd.value })
+    const { srt, pid } = await loginToGCG({ csn: csn.value, usn: usn.value, pwd: pwd.value })
     const userInfo = await fetchUserInfo(srt)
     localStorage.setItem('user', JSON.stringify(userInfo))
     localStorage.setItem('srt', srt)
+    localStorage.setItem('pid', pid)
     router.push('/dashboard')
   } catch (err) {
     error.value = err?.message || 'Login gagal. Cek ulang kredensial kamu.'

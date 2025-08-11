@@ -8,29 +8,29 @@
       <h3 class="text-base font-bold text-[#0d0909] mb-4">Pinjaman</h3>
 
       <!-- Tabs -->
-      <div class="flex space-x-3 mb-4 border-b border-gray-200 pb-4">
-        <button
-          class="px-4 py-2 rounded border border-[#02A2DC] font-semibold"
-          :class="activeTab === 'settlement' ? 'bg-[#02A2DC] text-white' : 'bg-white text-[#02A2DC]'"
-          @click="() => { activeTab = 'settlement'; showForm = false }"
-        >
-          Settlement
-        </button>
-        <button
-          class="px-4 py-2 rounded border border-[#02A2DC] font-semibold"
-          :class="activeTab === 'upload' ? 'bg-[#02A2DC] text-white' : 'bg-white text-[#02A2DC]'"
-          @click="() => { activeTab = 'upload'; showForm = false }"
-        >
-          Upload Potongan
-        </button>
-        <button
-          class="px-4 py-2 rounded border border-[#02A2DC] font-semibold"
-          :class="activeTab === 'pinjaman' ? 'bg-[#02A2DC] text-white' : 'bg-white text-[#02A2DC]'"
-          @click="() => { activeTab = 'pinjaman'; showForm = false }"
-        >
-          Pinjaman
-        </button>
-      </div>
+    <div class="flex space-x-3 mb-4 border-b border-gray-200 pb-4">
+  <button
+    class="px-4 py-2 rounded border border-[#02A2DC] font-semibold"
+    :class="activeTab === 'settlement' ? 'bg-[#02A2DC] text-white' : 'bg-white text-[#02A2DC]'"
+    @click="() => { activeTab = 'settlement'; showForm = false }"
+  >
+    Settlement
+  </button>
+  <button
+    class="px-4 py-2 rounded border border-[#02A2DC] font-semibold"
+    :class="activeTab === 'upload' ? 'bg-[#02A2DC] text-white' : 'bg-white text-[#02A2DC]'"
+    @click="() => { activeTab = 'upload'; showForm = false }"
+  >
+    Upload Potongan
+  </button>
+  <button
+    class="px-4 py-2 rounded border border-[#02A2DC] font-semibold"
+    :class="activeTab === 'pinjaman' ? 'bg-[#02A2DC] text-white' : 'bg-white text-[#02A2DC]'"
+    @click="() => { activeTab = 'pinjaman'; showForm = false }"
+  >
+    Pinjaman
+  </button>
+</div>
 
 
       <!-- === SETTLEMENT TAB === -->
@@ -47,13 +47,6 @@
             <div class="flex flex-col w-full md:w-auto">
               <div class="flex-1"></div>
               <div class="flex justify-end">
-                <button
-                  v-if="!showForm"
-                  class="bg-[#02A2DC] text-white px-4 py-2 rounded-md flex items-center"
-                  @click="showForm = true">
-                  <span class="material-icons mr-1 text-sm">add</span>
-                  Add New Settlement
-                </button>
               </div>
             </div>
           </div>
@@ -62,7 +55,7 @@
         <div v-if="showForm" class="mb-6">
           <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between mb-6">
             <button class="text-[#02A2DC] font-semibold flex items-center mb-4 md:mb-0" @click="showForm = false">
-            <span class="material-icons mr-2">arrow_back</span> Add New Settlement
+              <span class="material-icons mr-2">arrow_back</span> Add New Settlement
             </button>
           <div class="flex gap-2 mb-6 items-center justify-end">
             <button
@@ -102,8 +95,8 @@
                 :class="[
                   'w-10 h-10 flex items-center justify-center rounded-full border-2 text-lg font-bold transition-colors',
                   activeStep === 1 ? 'bg-[#02A2DC] border-[#02A2DC] text-white' : 'bg-white border-[#B0B0B0] text-[#B0B0B0]'
-                ]"
-              >1</div>
+                ]">1
+                </div>
               <span
                 :class="[
                   'text-xs font-semibold mt-1 transition-colors',
@@ -137,60 +130,50 @@
 
         <!-- filepath: d:\sem 6\GCG Proyek\akor-front\src\pages\Membership\Pinjaman.vue -->
         <!-- STEP 1 -->
-        <div v-if="activeStep === 1">
-          <!-- Form Fields: step 1 -->
-          <div class="grid md:grid-cols-2 gap-6">
-            <div>
-              <label class="block text-sm font-medium mb-1">Document Number</label>
-              <select class="w-full border border-gray-300 p-3 rounded-md">
-                <option>Select Doc Number</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-sm font-medium mb-1">Name</label>
-              <input type="text" class="w-full border border-gray-300 p-3 rounded-md" placeholder="Enter Name" />
-            </div>
-          </div>
-          <div class="grid md:grid-cols-2 gap-6">
-            <div>
-              <label class="block text-sm font-medium mb-1">Company</label>
-              <input type="text" class="w-full border border-gray-300 p-3 rounded-md" placeholder="Enter Company" />
-            </div>
-            <div>
-              <label class="block text-sm font-medium mb-1">MBRID</label>
-              <input type="text" class="w-full border border-gray-300 p-3 rounded-md" placeholder="Enter MBRID" />
-            </div>
-          </div>
-          <div class="grid md:grid-cols-2 gap-6">
-            <div>
-              <label class="block text-sm font-medium mb-1">STL Document Number</label>
-              <input type="text" class="w-full border border-gray-300 p-3 rounded-md" placeholder="0000" />
-            </div>
-            <div>
-              <label class="block text-sm font-medium mb-1">STL Date</label>
-              <input type="date" class="w-full border border-gray-300 p-3 rounded-md" />
-            </div>
-          </div>
-          <div class="grid md:grid-cols-2 gap-6">
-            <div>
-              <label class="block text-sm font-medium mb-1">STL Amount</label>
-              <input type="number" class="w-full border border-gray-300 p-3 rounded-md" placeholder="000.000.00" />
-            </div>
-            <div>
-              <label class="block text-sm font-medium mb-1">Description</label>
-              <textarea class="w-full border border-gray-300 p-3 rounded-md" placeholder="Add Description"></textarea>
-            </div>
-          </div>
-          <!-- <div class="grid md:grid-cols-2 gap-6">
-            <button
-              class="bg-[#02A2DC] text-white px-6 py-2 rounded-md font-semibold"
-              @click="activeStep = 2" -->
-            <!-- >
-              Next Step -->
-            <!-- </button> -->
-          <!-- </div>   -->
-        </div>
-        </div>
+ <div v-if="activeStep === 1">
+    <div class="grid md:grid-cols-2 gap-6">
+      <div>
+        <label class="block text-sm font-medium mb-1">Document Number</label>
+        <input v-model="settlementData.doc_num" class="w-full border border-gray-300 p-3 rounded-md" readonly />
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Name</label>
+        <input v-model="settlementData.mbr_name" class="w-full border border-gray-300 p-3 rounded-md" readonly />
+      </div>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div>
+        <label class="block text-sm font-medium mb-1">Company</label>
+        <input v-model="settlementData.mbr_company" class="w-full border border-gray-300 p-3 rounded-md" readonly />
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">MBRID</label>
+        <input v-model="settlementData.mbr_mbrid" class="w-full border border-gray-300 p-3 rounded-md" readonly />
+      </div>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div>
+        <label class="block text-sm font-medium mb-1">STL Document Number</label>
+        <input v-model="settlementData.stl_doc_num" class="w-full border border-gray-300 p-3 rounded-md" placeholder="0000" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">STL Date</label>
+        <input v-model="settlementData.settlement_date" type="date" class="w-full border border-gray-300 p-3 rounded-md" />
+      </div>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div>
+        <label class="block text-sm font-medium mb-1">STL Amount</label>
+        <input v-model="settlementData.tot_am" type="number" class="w-full border border-gray-300 p-3 rounded-md" placeholder="000.000.00" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Description</label>
+        <textarea v-model="settlementData.description" class="w-full border border-gray-300 p-3 rounded-md" placeholder="Add Description"></textarea>
+      </div>
+    </div>
+  </div>        
+  </div>
+  
 
           
         <!-- STEP 2 -->
@@ -243,42 +226,60 @@
         </div>
 
 <!-- Tabel Settlement hanya tampil jika showForm false -->
-        <div v-if="!showForm" class="overflow-x-auto">
-          <table class="w-full text-sm border border-gray-200 rounded overflow-hidden">
-            <thead class="bg-[#E6F7FD] text-[#02A2DC] text-left">
-              <tr>
-                <th class="p-3 border">Document Number</th>
-                <th class="p-3 border">MBRID</th>
-                <th class="p-3 border">Nama</th>
-                <th class="p-3 border">Total Amount</th>
-                <th class="p-3 border">Status</th>
-                <th class="p-3 border">STL Date</th>
-                <th class="p-3 border">STL BY</th>
-                <th class="p-3 border text-center">Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="(item, index) in filteredLoans" :key="index" class="hover:bg-gray-50">
-                <td class="p-3 border">{{ item.docNo }}</td>
-                <td class="p-3 border">{{ item.mbrid }}</td>
-                <td class="p-3 border">{{ item.name }}</td>
-                <td class="p-3 border">{{ formatCurrency(item.amount) }}</td>
-                <td class="p-3 border">{{ item.status }}</td>
-                <td class="p-3 border">{{ item.date }}</td>
-                <td class="p-3 border">{{ item.BY }}</td>
-                <td class="p-3 border text-center">
-                  <button class="text-yellow-600 mr-2 hover:text-yellow-800">
-                    <span class="material-icons">edit</span>
-                  </button>
-                  <button class="text-red-600 hover:text-red-800">
-                    <span class="material-icons">delete</span>
-                  </button>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+<div v-if="activeTab === 'settlement' && !showForm" class="overflow-x-auto">
+
+  <!-- <button
+      class="bg-[#02A2DC] text-white px-4 py-2 rounded-md flex items-center font-semibold text-sm shadow-sm hover:bg-[#028fc7] transition"
+      @click="showForm = true"
+      style="box-shadow: 0 2px 8px 0 #02a2dc1a;">
+      <span class="material-icons mr-1 text-base">add</span>
+      New Settlement
+    </Button> -->
+    <!-- <Button text="New Settlement" icon="add" color="bg-[#02A2DC]" @click="showModal = true"/> -->
+    <!-- Modal Pop-up -->
+<!-- Modal Pop-up yang dapat dipakai ulang -->
+    <!-- <ModalPopup
+      :showModal="showModal"
+      @update:showModal="showModal = $event"
+      title="Confirmation"
+      :onConfirm="handleConfirm"
+    >
+      
+      <table class="min-w-full table-auto">
+        <thead>
+          <tr class="bg-gray-100">
+            <th class="px-4 py-2 text-left">DOC NUM</th>
+            <th class="px-4 py-2 text-left">MBRID</th>
+            <th class="px-4 py-2 text-left">NAME</th>
+            <th class="px-4 py-2 text-left">KODE</th>
+            <th class="px-4 py-2 text-left">SEQ</th>
+            <th class="px-4 py-2 text-left">TGL CAIR</th>
+            <th class="px-4 py-2 text-left">TOT AMOUNT</th>
+            <th class="px-4 py-2 text-left">STL AMOUNT</th>
+            <th class="px-4 py-2 text-left">STL AMOUNT</th>
+            <th class="px-4 py-2">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="row in settlements" :key="row.doc_num" :class="{'bg-blue-100': row.selected}" @click="selectRow(row)" class="cursor-pointer hover:bg-blue-50">
+            <td class="px-4 py-2">{{ row.doc_num }}</td>
+            <td class="px-4 py-2">{{ row.mbrid }}</td>
+            <td class="px-4 py-2">{{ row.name }}</td>
+            <td class="px-4 py-2">{{ row.kode }}</td>
+            <td class="px-4 py-2">{{ row.seq }}</td>
+            <td class="px-4 py-2">{{ row.tgl_cair }}</td>
+            <td class="px-4 py-2">{{ row.total_amount }}</td>
+            <td class="px-4 py-2">{{ row.stl_amount }}</td>
+            <td class="px-4 py-2">{{ row.stl_amount2 }}</td>
+            <td class="px-4 py-2 text-center">
+              <button @click="selectSettlement(row)" class="bg-blue-500 text-white px-2 py-1 rounded-md">Select</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </ModalPopup> -->
+    </div>
+</div>
 
 
 <!-- === UPLOAD POTONGAN TAB === -->
@@ -294,7 +295,7 @@
                 class="w-full p-2.5 pr-10 border border-gray-300 rounded-md focus:outline-none"
               />
               <span class="material-icons absolute right-3 top-2.5 text-gray-400">search</span>
-            </div>
+            </div> 
             <div class="flex gap-2 mt-3 md:mt-0 md:flex-row md:items-end">
               <button
                 class="bg-[#02A2DC] text-white px-4 py-2 rounded-md flex items-center"
@@ -643,7 +644,7 @@
 </div>
 </div>
     <!-- Table Section -->
-<div v-if="!showForm" class="overflow-x-auto">
+<div v-if="activeTab === 'pinjaman' && !showForm" class="overflow-x-auto">
   <table class="w-full min-w-[1200px] text-sm border border-gray-200 rounded overflow-hidden">
     <thead class="bg-[#E6F7FD] text-[#02A2DC] text-left">
       <tr>
@@ -685,6 +686,11 @@
           <button class="text-red-600 hover:text-red-800">
             <span class="material-icons">delete</span>
           </button>
+          
+          <button class="text-blue-600 hover:text-blue-800" @click="openSettlementForm(item)">
+            <span class="material-symbols-outlined">payments</span>
+          </button>
+        
         </td>
       </tr>
     </tbody>
@@ -700,52 +706,58 @@
 // import { ref, computed } from 'vue'
 import { ref, computed, onMounted, reactive } from 'vue'
 import PinjamanService from '@/services/Pinjaman/PinjamanService'
+import Button from '@/components/base/Button.vue'
+import ModalPopup from './components/base/ModalPopup.vue'
 import con from '@/constants';
 
-const activeTab = ref('pinjaman') // Default tab is 'pinjaman'
-const showForm = ref(false) // Control visibility of the form
-const searchQuery = ref('') // Search query for filtering
-const pinjamanList = ref([]); // List of pinjaman data
-//  
-const memberId = ref('12334') // Member ID for the form
-
+const activeTab = ref('pinjaman') 
+const showForm = ref(false)
+const searchQuery = ref('')
+const pinjamanList = ref([]);
+const settlementList = ref([]);
+const showModal = ref(false);
 
 const pinjamanService = new PinjamanService()
 
 onMounted(async () => {
-
   try {
-      await getMembership();
-    const response = await pinjamanService.getPinjamanList();
-    pinjamanList.value = response.tabledata;  // Sesuaikan dengan respons API
+    await getMembership(); // Fetch membership data
+    const response = await pinjamanService.getPinjamanList(); // Pinjaman List
+    const resp = await pinjamanService.getSettlementList(); // Settlement List
+
+    pinjamanList.value = response.tabledata;  // Pinjaman List API response
+    settlementList.value = resp.tabledata;  // Settlement List API response
+
     console.log('Pinjaman List:', pinjamanList.value);
+    console.log('Settlement List:', settlementList.value);
   } catch (error) {
-    console.error('Error fetching pinjaman data:', error)
+    console.error('Error fetching data:', error);
   }
+});
 
-
-  });
 const getSelectedMemberName = (memberId) => {
   const selectedMember = membershipList.value.tabledata.find(member => member.mbrid === memberId);
   return selectedMember ? selectedMember.name : '';
 };
-  //saya mau membuat untuk methot get detail pinjaman
-const pinjamanDetail = ref({}) // Detail of a specific pinjaman
-const membershipList = ref({}) // Detail of a specific pinjaman
+  
+const pinjamanDetail = ref({}) 
+const membershipList = ref({}) 
+
 const getPinjamanDetail = async (docNo) => {
   try {
     const response = await pinjamanService.getPinjamanDetail(docNo)
     console.log('Pinjaman Detail:', response)
-    pinjamanDetail.value = response // Assuming the API returns a single pinjaman object
+    pinjamanDetail.value = response 
   } catch (error) {
     console.error('Error fetching pinjaman detail:', error)
   }
 }
+
 const getMembership = async () => {
   try {
     const response = await pinjamanService.getMembership();
     console.log('Membership Data:', response);
-    membershipList.value = response; // Store the fetched membership data
+    membershipList.value = response; 
   } catch (error) {
     console.error('Error fetching membership data:', error);
   }
@@ -892,7 +904,11 @@ async function submitCompanyForm() {
 }
 
 
-
+// function openSettlementForm(item) {
+//   settlementData.value = { ...item }
+//   activeTab.value = 'settlement'
+//   showForm.value = true
+// }
 
 // const activeTab = ref('settlement') // Default tab is 'pinjaman'
 // const searchQuery = ref('')
@@ -907,60 +923,6 @@ function goToStep1() {
   activeStep.value = 1
 }
 
-// Data loans, pastikan field lengkap untuk tabel Pinjaman
-// const loans = ref([
-//   {
-//     docNo: '85000000028',
-//     mbrid: '10009',
-//     name: 'Bayu',
-//     posPotongan: '-',
-//     tagihan: '-',
-//     outstanding: '-',
-//     pokok: '-',
-//     jasa: '-',
-//     amount: 11053506,
-//     tenor: '-',
-//     remainingTenor: '-',
-//     status: 'Close',
-//     approval: '-',
-//     date: '24-10-2024',
-//     BY: 'TRIAL'
-//   },
-//   {
-//     docNo: '85000000027',
-//     mbrid: '10001',
-//     name: 'Yudi',
-//     posPotongan: '-',
-//     tagihan: '-',
-//     outstanding: '-',
-//     pokok: '-',
-//     jasa: '-',
-//     amount: 1035578,
-//     tenor: '-',
-//     remainingTenor: '-',
-//     status: 'Close',
-//     approval: '-',
-//     date: '07-10-2024',
-//     BY: 'ISMI'
-//   },
-//   {
-//     docNo: '85000000028',
-//     mbrid: '10009',
-//     name: 'Bayu',
-//     posPotongan: '-',
-//     tagihan: '-',
-//     outstanding: '-',
-//     pokok: '-',
-//     jasa: '-',
-//     amount: 11053506,
-//     tenor: '-',
-//     remainingTenor: '-',
-//     status: 'Close',
-//     approval: '-',
-//     date: '24-10-2024',
-//     BY: 'TRIAL'
-//   }
-// ])
 
 const filteredLoans = computed(() => {
   return pinjamanList.value.filter(loan =>
@@ -970,7 +932,13 @@ const filteredLoans = computed(() => {
   )
 })
 
-
+const filteredSettlements = computed(() => {
+  return settlementList.value.filter(item =>
+    (item.name?.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
+     item.docNo?.includes(searchQuery.value) ||
+     item.mbrid?.includes(searchQuery.value))
+  );
+});
 
 function addSettlement() {
   showForm.value = true
@@ -987,7 +955,7 @@ const filteredUploads = computed(() => {
   return uploads.value.filter(item =>
     item.description.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
     item.docNo.includes(searchQuery.value)
-  )
+  ) 
 })
 
 function newTransaction() {
@@ -1002,6 +970,22 @@ const formatCurrency = (value) => {
   if (value === null || value === undefined) return '-';
   return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(value);
 };
+
+const settlementData = ref(null)
+function openSettlementForm(item) {
+  settlementData.value = item
+  activeTab.value = 'settlement'
+  showForm.value = true
+}
+
+// onMounted(async () => {
+//   try {
+//     const response = await pinjamanService.getSettlementList()
+//     settlementList.value = response.tabledata // atau sesuaikan dengan struktur respons API kamu
+//   } catch (error) {
+//     console.error('Error fetching settlement data:', error)
+//   }
+// })
 
 </script>
 
@@ -1037,6 +1021,7 @@ button {
   .overflow-x-auto {
     overflow-x: scroll;
   }
+}
   
 table{
   width: 100%;
@@ -1046,9 +1031,8 @@ table{
   .sticky {
     position: relative !important; /* fixes sticky issue on mobile */
   }
-}
 
-<style scoped>
+
 /* Custom Styles for responsiveness */
 .grid {
   grid-template-columns: 1fr;
@@ -1108,6 +1092,5 @@ table{
 .card button:hover {
   background-color: #028fbf;
 }
-
 
 </style>
