@@ -74,7 +74,7 @@
             </li>
 
             <!-- Accounting -->
-            <li>
+            <!-- <li>
               <router-link
                 to="/accounting"
                 class="flex items-center px-3 py-2.5 rounded-lg transition-all duration-200 group"
@@ -97,6 +97,75 @@
                 </span>
                 <span class="font-medium text-sm lg:text-base">Accounting</span>
               </router-link>
+            </li> -->
+            <!-- Accounting with Submenu -->
+            <li>
+              <div>
+                <!-- Main Menu Button -->
+                <button
+                  @click="toggleAccounting"
+                  class="w-full flex items-center px-3 py-2.5 rounded-lg transition-all duration-200 group"
+                  :class="
+                    isActiveRoute('/accounting')
+                      ? 'bg-[#02A2DC] text-white shadow-md'
+                      : 'text-gray-700 hover:bg-gray-50 hover:text-[#02A2DC]'
+                  "
+                >
+                  <span
+                    class="material-icons mr-3 text-xl transition-colors"
+                    :class="
+                      isActiveRoute('/accounting')
+                        ? 'text-white'
+                        : 'text-gray-400 group-hover:text-[#02A2DC]'
+                    "
+                  >
+                    account_balance
+                  </span>
+                  <span class="font-medium text-sm lg:text-base flex-1 text-left">Accounting</span>
+                  <span
+                    class="material-icons text-lg transition-transform duration-200"
+                    :class="[
+                      isAccountingOpen ? 'rotate-180' : 'rotate-0',
+                      isActiveRoute('/accounting')
+                        ? 'text-white'
+                        : 'text-gray-400 group-hover:text-[#02A2DC]',
+                    ]"
+                  >
+                    expand_more
+                  </span>
+                </button>
+
+                <!-- Submenu -->
+                <div
+                  class="overflow-hidden transition-all duration-300 ease-in-out"
+                  :class="isAccountingOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'"
+                >
+                  <ul class="mt-2 ml-4 space-y-1 border-l-2 border-gray-100 pl-4">
+                    <li v-for="item in accountingItems" :key="item.path">
+                      <router-link
+                        :to="item.path"
+                        class="flex items-center px-3 py-2 rounded-lg text-sm transition-all duration-200 group"
+                        :class="
+                          $route.path === item.path
+                            ? 'text-[#02A2DC] font-semibold bg-blue-50'
+                            : 'text-gray-600 hover:text-[#02A2DC] hover:bg-gray-50'
+                        "
+                        @click="closeSidebarOnMobile"
+                      >
+                        <span
+                          class="w-2 h-2 rounded-full mr-3 transition-colors flex-shrink-0"
+                          :class="
+                            $route.path === item.path
+                              ? 'bg-[#02A2DC]'
+                              : 'bg-gray-300 group-hover:bg-[#02A2DC]'
+                          "
+                        ></span>
+                        <span class="truncate">{{ item.name }}</span>
+                      </router-link>
+                    </li>
+                  </ul>
+                </div>
+              </div>
             </li>
 
             <!-- Membership with Submenu -->
@@ -406,7 +475,7 @@
 // Impor komponen Header saja, sidebar sudah built-in
 import Header from './components/Header.vue'
 import { useRouter, useRoute } from 'vue-router'
-import { ref, onMounted, onUnmounted,nextTick, watch } from 'vue'
+import { ref, onMounted, onUnmounted, nextTick, watch } from 'vue'
 
 const router = useRouter()
 const route = useRoute()
@@ -417,10 +486,23 @@ const isMobileSidebarOpen = ref(false)
 const isMobileSearchOpen = ref(false)
 const mobileSearchInput = ref(null)
 const isMembershipOpen = ref(false)
+const isAccountingOpen = ref(false)
+
+const toggleAccounting = () => {
+  isAccountingOpen.value = !isAccountingOpen.value
+}
 
 // Mobile detection
 const isMobile = ref(false)
 const MOBILE_BREAKPOINT = 1024
+
+// Accounting submenu items
+const accountingItems = [
+  { path: '/accounting/journal-entry', name: 'Journal Entry' },
+  { path: '/accounting/fixed-asset', name: 'Fixed Asset' },
+  { path: '/accounting/payable', name: 'Payable' },
+  { path: '/accounting/receivable', name: 'Receivable' },
+]
 
 // Membership submenu items
 const membershipItems = [

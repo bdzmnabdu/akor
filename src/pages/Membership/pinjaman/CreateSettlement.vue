@@ -236,11 +236,11 @@ const filteredMembers = ref([])
 const searchQuery = ref('')
 const showDropdown = ref(false)
 const activeStep = ref(1)
-const dataUpdated = ref(false)
+// const dataUpdated = ref(false)
 const activeTab = ref('settlement')
 const showForm = ref(false)
 const pinjamanList = ref([])
-const LoanSettlement = ref([])
+// const LoanSettlement = ref([])
 
 // Loading states
 const isLoading = ref(false)
@@ -306,14 +306,14 @@ function goBack() {
 }
 
 // Utility functions
-function formatCurrency(amount) {
-  if (!amount) return 'Rp 0'
-  return new Intl.NumberFormat('id-ID', {
-    style: 'currency',
-    currency: 'IDR',
-    minimumFractionDigits: 0,
-  }).format(amount)
-}
+// function formatCurrency(amount) {
+//   if (!amount) return 'Rp 0'
+//   return new Intl.NumberFormat('id-ID', {
+//     style: 'currency',
+//     currency: 'IDR',
+//     minimumFractionDigits: 0,
+//   }).format(amount)
+// }
 
 function formatAmount() {
   // Remove any non-numeric characters except decimal point
@@ -383,6 +383,8 @@ function handleMemberSelect(selectedMember) {
     settlementData.value.doc_num = selectedMember.doc_num
     settlementData.value.mbr_name = selectedMember.mbr_name
     settlementData.value.stl_am = selectedMember.stl_am
+
+    console.log(settlementData.value)
 
     searchQuery.value = selectedMember.mbr_name
     filteredMembers.value = []
